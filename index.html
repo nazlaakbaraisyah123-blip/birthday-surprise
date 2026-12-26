@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise For You ♡</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  color: #243d5b;
+  background: #dceafa;
+}
+
+.page {
+  min-height: 100vh;
+  display: none;
+  padding: 35px 20px;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 10% 10%, #ffffff 2px, transparent 3px),
+    linear-gradient(135deg, #eaf3ff, #b9d2ee);
+  background-size: 35px 35px, cover;
+}
+
+.page.active {
+  display: flex;
+}
+
+.card {
+  width: 100%;
+  max-width: 430px;
+  padding: 30px 22px;
+  border: 2px solid #ffffff;
+  border-radius: 22px;
+  background: rgba(255,255,255,0.78);
+  box-shadow: 0 8px 25px #7896b344;
+}
+
+h1 {
+  font-size: 30px;
+  color: #345779;
+}
+
+h2 {
+  color: #456b91;
+}
+
+p {
+  line-height: 1.8;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #8daecc;
+  border-radius: 12px;
+  margin: 12px 0;
+  text-align: center;
+  font-size: 16px;
+  background: #f7fbff;
+}
+
+button {
+  padding: 13px 23px;
+  margin: 8px;
+  border: none;
+  border-radius: 25px;
+  background: #557da5;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #345779;
+}
+
+.photo {
+  width: 100%;
+  max-width: 260px;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 5px solid white;
+  margin: 15px auto;
+}
+
+.letter {
+  text-align: left;
+  white-space: pre-line;
+  line-height: 1.9;
+}
+
+.small {
+  font-size: 13px;
+  color: #7189a2;
+}
+
+.decoration {
+  font-size: 25px;
+  margin: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HALAMAN PEMBUKA -->
+<section class="page active" id="opening">
+  <div class="card">
+    <div class="decoration">୨ৎ ♡ ୨ৎ</div>
+    <p>A LITTLE SURPRISE FOR SOMEONE SPECIAL</p>
+    <h1>Happy Birthday!</h1>
+    <p>
+      Before you enter, there's something you need to remember.
+      <br><br>
+      Can you remember our special day?
+    </p>
+
+    <input
+      type="text"
+      id="password"
+      placeholder="DD/MM/YYYY"
+      maxlength="10"
+    >
+
+    <button onclick="unlock()">UNLOCK ♡</button>
+
+    <p id="error" style="color:#a34d65;"></p>
+    <p class="small">Only you can open this little world ♡</p>
+  </div>
+</section>
+
+<!-- PESAN SALAH -->
+<section class="page" id="wrong">
+  <div class="card">
+    <div class="decoration">♡</div>
+    <h1>Oops! Not quite ♡</h1>
+    <p>
+      That's not our special day.
+      <br>
+      Try again, sweetheart!
+    </p>
+    <button onclick="showPage('opening')">TRY AGAIN</button>
+  </div>
+</section>
+
+<!-- PESAN BENAR -->
+<section class="page" id="success">
+  <div class="card">
+    <div class="decoration">୨ৎ ♡ ୨ৎ</div>
+    <h1>YAY! YOU REMEMBER!</h1>
+    <p>
+      You found the key!
+      <br>
+      Now let me show you something special.
+    </p>
+    <button onclick="showPage('about')">
+      UNLOCK MY SURPRISE ♡
+    </button>
+  </div>
+</section>
+
+<!-- ABOUT YOU -->
+<section class="page" id="about">
+  <div class="card">
+    <p>01 — A LITTLE ABOUT YOU</p>
+    <h1>My Favorite Person</h1>
+
+    <p>Someone who makes ordinary days feel special.</p>
+
+    <img class="photo" id="hisPhoto"
+      src="https://placehold.co/400x400/dceafa/345779?text=His+Photo">
+
+    <p>
+      To the person who has a special place in my heart.
+      I'm so lucky to know you. ♡
+    </p>
+
+    <button onclick="showPage('song')">NEXT →</button>
+  </div>
+</section>
+
+<!-- OUR SONG -->
+<section class="page" id="song">
+  <div class="card">
+    <p>02 — OUR SONG</p>
+    <h1>A Song For Us</h1>
+
+    <div class="decoration">♫ ♪ ♡ ♪ ♫</div>
+
+    <p>A little melody to remind me of you.</p>
+
+    <input type="file" id="musicFile" accept="audio/*">
+
+    <audio id="musicPlayer" controls style="width:100%;"></audio>
+
+    <p class="small">Choose your song to play it here ♡</p>
+
+    <button onclick="showPage('memories')">NEXT →</button>
+  </div>
+</section>
+
+<!-- OUR MEMORIES -->
+<section class="page" id="memories">
+  <div class="card">
+    <p>03 — OUR MEMORIES</p>
+    <h1>Two Places, One Heart</h1>
+
+    <p>
+      Even though we're separated by distance,
+      I'm grateful that we found each other.
+    </p>
+
+    <img class="photo" id="myPhoto"
+      src="https://placehold.co/400x400/eaf3ff/345779?text=My+Photo">
+
+    <p class="small">A little piece of me ♡</p>
+
+    <img class="photo"
+      src="https://placehold.co/400x250/c3d9ef/345779?text=Our+Sky">
+
+    <p>
+      Different places, different skies,
+      but still sharing the same beautiful world.
+    </p>
+
+    <button onclick="showPage('reasons')">NEXT →</button>
+  </div>
+</section>
+
+<!-- REASONS -->
+<section class="page" id="reasons">
+  <div class="card">
+    <p>04 — LITTLE REASONS</p>
+    <h1>Reasons I Love You</h1>
+
+    <p>
+      ♡ Because you are you.<br><br>
+      ♡ Because I love talking with you.<br><br>
+      ♡ Because you make me feel appreciated.<br><br>
+      ♡ Because you are part of my favorite memories.<br><br>
+      ♡ Because even distance cannot erase what we share.
+    </p>
+
+    <button onclick="showPage('letter')">NEXT →</button>
+  </div>
+</section>
+
+<!-- LETTER -->
+<section class="page" id="letter">
+  <div class="card">
+    <p>05 — A LETTER FOR YOU</p>
+    <h1>To My Favorite Boy ♡</h1>
+
+    <div class="letter" id="birthdayLetter">
+      HAPPYYYY BIRTHDAYYYY SAYAANGGGKUU, CINTAKUUU!!!!! 💕
+
+      Selamat ulang tahun yaa sayanggg.
+
+      Semoga di umur yang sekarang kamu selalu diberi kesehatan,
+      panjang umur, banyak rezeki, dan pastinya kebahagiaan.
+
+      Semoga apa pun yang lagi kamu usahakan sekarang bisa
+      berjalan lancar dan semua keinginan kamu satu per satu
+      bisa tercapai.
+
+      Terima kasih sudah hadir dan menjadi bagian dari hari-hariku.
+
+      Maaf kalau aku belum bisa memberikan hadiah secara langsung.
+      Tapi semoga kejutan kecil ini bisa membuat hari spesialmu
+      menjadi lebih berkesan.
+
+      Jangan lupa jaga kesehatan, jangan terlalu memaksakan diri,
+      dan tetap semangat menjalani hari-harimu.
+
+      I hope we can make more beautiful memories together.
+
+      HAPPY BIRTHDAY, MY FAVORITE PERSON! ♡
+    </div>
+
+    <button onclick="showPage('final')">NEXT →</button>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="page" id="final">
+  <div class="card">
+    <div class="decoration">୨ৎ ♡ ୨ৎ</div>
+
+    <h1>One Last Thing...</h1>
+
+    <p>
+      No matter how far apart we are,
+      I hope you always remember that
+      someone is wishing you the very best.
+    </p>
+
+    <h2>Happy Birthday, Sayang! ♡</h2>
+
+    <p>With lots of love, always.</p>
+
+    <button onclick="showPage('opening')">
+      BACK TO THE BEGINNING
+    </button>
+  </div>
+</section>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+
+  window.scrollTo(0, 0);
+}
+
+function unlock() {
+  const code = document.getElementById('password').value.trim();
+
+  if (code === '01/06/2026') {
+    showPage('success');
+  } else {
+    showPage('wrong');
+  }
+}
+
+document.getElementById('musicFile').addEventListener('change', function(e) {
+  const file = e.target.files[0];
+
+  if (file) {
+    const url = URL.createObjectURL(file);
+    document.getElementById('musicPlayer').src = url;
+  }
+});
+
+function uploadPhoto(inputId, imageId) {
+  const input = document.getElementById(inputId);
+
+  input.addEventListener('change', function(e) {
+    const file = e.target.files[0];
+
+    if (file) {
+      document.getElementById(imageId).src =
+        URL.createObjectURL(file);
+    }
+  });
+}
+</script>
+
+</body>
+</html>
