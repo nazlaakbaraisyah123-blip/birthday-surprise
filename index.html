@@ -114,6 +114,34 @@ button:hover {
  #birthdayLetter {
   display: none;
 }
+  .floating-decor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.floating-item {
+  position: absolute;
+  bottom: -40px;
+  animation: floatUp linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(30deg);
+    opacity: 0;
+  }
+  }
 
 #birthdayLetter.show {
   display: block;
@@ -215,6 +243,7 @@ transform: rotateX(180deg);
 </head>
 
 <body>
+  <div class="floating-decor" id="floatingDecor"></div>
 
 <!-- HALAMAN PEMBUKA -->
 <section class="page active" id="opening">
@@ -481,6 +510,30 @@ function uploadPhoto(inputId, imageId) {
     letter.classList.add("show");
   }, 800);
   }
+  const decor = document.getElementById("floatingDecor");
+
+const decorations = ["♡", "🤍", "🩵", "✿", "❀", "🌸"];
+
+function createDecor() {
+  const item = document.createElement("span");
+
+  item.className = "floating-item";
+  item.textContent = decorations[
+    Math.floor(Math.random() * decorations.length)
+  ];
+
+  item.style.left = Math.random() * 100 + "%";
+  item.style.fontSize = (15 + Math.random() * 15) + "px";
+  item.style.animationDuration = (7 + Math.random() * 6) + "s";
+
+  decor.appendChild(item);
+
+  setTimeout(() => {
+    item.remove();
+  }, 13000);
+}
+
+setInterval(createDecor, 900);
 </script>
 
 </body>
