@@ -656,6 +656,63 @@ footer {
   .paper { padding: 25px 19px; }
   .paper p { font-size: 17px; }
 }
+  /* OUR LITTLE UNIVERSE */
+
+.space-decor {
+  position: fixed;
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 0 12px rgba(190, 215, 255, .35));
+}
+
+.rocket {
+  top: 18%;
+  right: 5%;
+  font-size: 38px;
+  animation: rocketFloat 7s ease-in-out infinite;
+}
+
+.ufo {
+  top: 48%;
+  left: 4%;
+  font-size: 32px;
+  animation: ufoFloat 5s ease-in-out infinite;
+}
+
+.shuttle {
+  bottom: 13%;
+  right: 7%;
+  font-size: 36px;
+  animation: shuttleFloat 8s ease-in-out infinite;
+}
+
+.astronaut {
+  top: 75%;
+  left: 7%;
+  font-size: 32px;
+  animation: astronautFloat 6s ease-in-out infinite;
+}
+
+@keyframes rocketFloat {
+  0%, 100% { transform: translateY(0) rotate(-15deg); }
+  50% { transform: translateY(-22px) rotate(-5deg); }
+}
+
+@keyframes ufoFloat {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-15px) translateX(12px); }
+}
+
+@keyframes shuttleFloat {
+  0%, 100% { transform: translateY(0) rotate(8deg); }
+  50% { transform: translateY(-18px) rotate(-5deg); }
+}
+
+@keyframes astronautFloat {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-15px) rotate(8deg); }
+  }
 </style>
 </head>
 
@@ -665,6 +722,10 @@ footer {
 <div class="decor one">✦</div>
 <div class="decor two">✧</div>
 <div class="decor three">✦</div>
+  <div class="space-decor rocket">🚀</div>
+<div class="space-decor ufo">🛸</div>
+<div class="space-decor shuttle">🛰️</div>
+<div class="space-decor astronaut">👨🏻‍🚀</div>
 
 <!-- PASSWORD SCREEN -->
 
