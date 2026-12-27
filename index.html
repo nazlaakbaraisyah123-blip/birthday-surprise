@@ -99,6 +99,96 @@ button:hover {
   white-space: pre-line;
   line-height: 1.9;
 }
+ #birthdayLetter {
+  display: none;
+}
+
+#birthdayLetter.show {
+  display: block;
+  animation: letterAppear 1s ease;
+}
+
+@keyframes letterAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+  .envelope-area {
+text-align: center;
+padding: 35px 10px;
+}
+
+.envelope {
+width: 220px;
+height: 140px;
+background: #789fc4;
+margin: 30px auto 20px;
+position: relative;
+border-radius: 5px;
+box-shadow: 0 8px 20px #0002;
+}
+
+.envelope-flap {
+position: absolute;
+top: 0;
+left: 0;
+width: 0;
+height: 0;
+border-left: 110px solid transparent;
+border-right: 110px solid transparent;
+border-top: 85px solid #a9c5df;
+transform-origin: top;
+transition: transform 0.8s;
+}
+
+.envelope-heart {
+position: absolute;
+top: 65px;
+left: 0;
+right: 0;
+font-size: 30px;
+color: #fff;
+}
+
+.envelope-area h3 {
+color: #526d8b;
+font-family: Georgia, serif;
+margin: 20px 0;
+}
+
+.envelope-area button {
+background: #526d8b;
+color: white;
+border: none;
+padding: 13px 25px;
+border-radius: 25px;
+letter-spacing: 1px;
+cursor: pointer;
+}
+
+.envelope-area.opened .envelope-flap {
+transform: rotateX(180deg);
+    }
+  #birthdayLetter {
+  background: #fff8e9;
+  color: #514536;
+  padding: 25px;
+  margin: 25px auto;
+  border: 1px solid #e4d4b8;
+  border-radius: 8px;
+  box-shadow: 0 8px 25px #0002;
+  text-align: left;
+  line-height: 1.9;
+  white-space: pre-line;
+  max-height: 65vh;
+  overflow-y: auto;
+  }
+  
 
 .small {
   font-size: 13px;
@@ -261,6 +351,16 @@ button:hover {
   <div class="card">
     <p>05 — A LETTER FOR YOU</p>
     <h1>To My Favorite Boy ♡</h1>
+    <div class="envelope-area" id="envelopeArea">
+  <div class="envelope">
+    <div class="envelope-flap"></div>
+    <div class="envelope-heart">♡</div>
+  </div>
+
+  <h3>A special letter for you ♡</h3>
+
+  <button onclick="openLetter()">OPEN YOUR LETTER</button>
+    </div>
 
     <div class="letter" id="birthdayLetter">
       HAPPYYYY BIRTHDAYYYY SAYAANGGGKUU, CINTAKUUU!!!!!💕🤏🏻
@@ -357,6 +457,18 @@ function uploadPhoto(inputId, imageId) {
     }
   });
 }
+
+  function openLetter() {
+  const envelope = document.getElementById("envelopeArea");
+  const letter = document.getElementById("birthdayLetter");
+
+  envelope.classList.add("opened");
+
+  setTimeout(() => {
+    envelope.style.display = "none";
+    letter.classList.add("show");
+  }, 800);
+  }
 </script>
 
 </body>
