@@ -1421,46 +1421,48 @@ footer {
     </div>
 
     <script>
-      function unlock() {
-        const code = document.getElementById("password").value.trim();
-        const error = document.getElementById("errorText");
+function unlock() {
+  const code = document.getElementById("password").value.trim();
+  const error = document.getElementById("errorText");
 
-        if (code === "2026-06-01") {
-          document.getElementById("lockScreen").style.display = "none";
-          document.getElementById("website").style.display = "block";
-          document.body.style.overflowY = "auto";
-          window.scrollTo(0, 0);
-          observeSections();
-        } else {
-          error.textContent = "Hmm, coba ingat-ingat lagi yaa ♡";
-        }
+  if (code === "2026-06-01") {
+    document.getElementById("lockScreen").style.display = "none";
+    document.getElementById("website").style.display = "block";
+    document.body.style.overflowY = "auto";
+    window.scrollTo(0, 0);
+    observeSections();
+  } else {
+    error.textContent = "Hmm, coba ingat-ingat lagi yaa ♡";
+  }
+}
+
+function observeSections() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
       }
+    });
+  }, { threshold: 0.12 });
 
-      function observeSections() {
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("visible");
-            }
-          });
-        }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(el => {
+    observer.observe(el);
+  });
+}
 
-        document.querySelectorAll(".reveal").forEach(el => {
-          observer.observe(el);
-        });
-      }
-      function openSurprise() {
+function openSurprise() {
   document.body.style.overflowY = "auto";
   document.getElementById("birthdayDate").scrollIntoView({
     behavior: "smooth"
   });
-      }
-      function blowCandle() {
+}
+
+function blowCandle() {
   const flame = document.getElementById("candleFlame");
   const hero = document.querySelector(".hero");
   const envelope = document.querySelector(".envelope-section");
 
-  flame.style.display = "none";
+  if (flame) flame.style.display = "none";
 
   document.querySelector(".cake-note").textContent =
     "Your wish is on its way! ♡";
@@ -1469,18 +1471,8 @@ footer {
     hero.style.display = "none";
     envelope.classList.add("show");
   }, 800);
-      }
-
-  const note = document.querySelector(".cake-note");
-  note.textContent = "Your wish is on its way! ♡";
-
-  setTimeout(() => {
-    document.querySelector(".envelope-section").scrollIntoView({
-      behavior: "smooth"
-    });
-  }, 1500);
-      }
-    </script>
+}
+  </script>
       <div class="shooting-star"></div>
 <div class="shooting-star second"></div>
   </body>
