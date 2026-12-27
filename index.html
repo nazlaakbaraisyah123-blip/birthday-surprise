@@ -926,11 +926,12 @@ footer {
     </p>
 
     <input
-      type="text"
-      id="password"
-      placeholder="Enter the secret date ♡"
-      autocomplete="off"
-    >
+  type="date"
+  id="password"
+  min="2026-06-01"
+  max="2026-06-01"
+  autocomplete="off"
+>
 
     <button class="btn" onclick="unlock()">
   UNLOCK MY SURPRISE ♡
@@ -1222,7 +1223,7 @@ footer {
         const code = document.getElementById("password").value.trim();
         const error = document.getElementById("errorText");
 
-        if (code === "01/06/2026") {
+        if (code === "2026-06-01") {
           document.getElementById("lockScreen").style.display = "none";
           document.getElementById("website").style.display = "block";
           window.scrollTo(0, 0);
