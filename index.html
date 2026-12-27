@@ -923,5 +923,53 @@ footer {
             pokoknya, semoga di umur yang baru ini kamu bisa jadi pribadi yang lebih baik lagi, tetap jadi diri kamu sendiri, dan jangan pernah berhenti mengejar apa yang kamu inginkan.
           </p>
 
+                      <p>
+              once again, happy birthday, my favorite person! thank you for being part of my life. semoga kita masih punya banyak waktu untuk saling mengenal, saling memahami, saling belajar, dan membuat banyak kenangan baru bersama.
+            </p>
+
+            <p>
+              aku nggak tau keadaan kamu sekarang gimana, apa yang sedang kamu rasakan, atau masalah apa yang lagi kamu hadapi. tapi satu hal yang pasti, aku selalu berharap kamu bahagia terus. i wish you all the best, always!
+            </p>
+          </div>
+        </section>
+
+        <section class="reveal">
+          <h2>One Last Thing ♡</h2>
           <p>
-            once again, happy birthday, my favorite person! thank you for being part of my life. semoga kita masih punya banyak waktu untuk saling mengenal, saling memahami, saling
+            I LOVE YOUUU SAYAANGGG! 🤍💗 jangan lupa bahagia hari ini, karena hari ini harinya kamuuu. sekali lagi, happy birthday, my husbanddd!! jangan tambah tua doang, tambah dewasa juga yaaa 🤍💕
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      function unlock() {
+        const code = document.getElementById("password").value.trim();
+        const error = document.getElementById("errorText");
+
+        if (code === "01/06/2026") {
+          document.getElementById("lockScreen").style.display = "none";
+          document.getElementById("website").style.display = "block";
+          window.scrollTo(0, 0);
+          observeSections();
+        } else {
+          error.textContent = "Hmm, coba ingat-ingat lagi yaa ♡";
+        }
+      }
+
+      function observeSections() {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll(".reveal").forEach(el => {
+          observer.observe(el);
+        });
+      }
+    </script>
+  </body>
+    </html>
