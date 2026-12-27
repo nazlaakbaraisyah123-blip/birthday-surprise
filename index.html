@@ -713,6 +713,34 @@ footer {
   0%, 100% { transform: translateY(0) rotate(-8deg); }
   50% { transform: translateY(-15px) rotate(8deg); }
   }
+  .space-background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+  z-index: 1;
+  pointer-events: none;
+             }
+  #lockScreen,
+#website {
+  position: relative;
+  z-index: 3;
+}
+  .space-background {
+  animation: spaceFloat 12s ease-in-out infinite alternate;
+}
+
+@keyframes spaceFloat {
+  from {
+    transform: scale(1) translateY(0);
+  }
+  to {
+    transform: scale(1.05) translateY(-10px);
+  }
+}
+  
 </style>
 </head>
 
@@ -722,10 +750,7 @@ footer {
 <div class="decor one">✦</div>
 <div class="decor two">✧</div>
 <div class="decor three">✦</div>
-  <div class="space-decor rocket">🚀</div>
-<div class="space-decor ufo">🛸</div>
-<div class="space-decor shuttle">🛰️</div>
-<div class="space-decor astronaut">👨🏻‍🚀</div>
+  <img src="file_0000000076bc9211bda560917c170bf7.png" class="space-background">
 
 <!-- PASSWORD SCREEN -->
 
