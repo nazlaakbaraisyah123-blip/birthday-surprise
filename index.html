@@ -102,6 +102,20 @@ body::before {
 }
 
 @keyframes twinkle {
+  .stars {
+animation: starGlow 5s ease-in-out infinite alternate;
+}
+
+@keyframes starGlow {
+0% {
+opacity: .3;
+transform: scale(1);
+}
+100% {
+opacity: .75;
+transform: scale(1.03);
+}
+  }
   from { opacity: .2; transform: scale(.9); }
   to { opacity: .8; transform: scale(1.15); }
 }
@@ -805,6 +819,40 @@ footer {
             }
   
 </style>
+  .meteor {
+position: fixed;
+top: 15%;
+left: -100px;
+width: 90px;
+height: 2px;
+background: linear-gradient(90deg, transparent, #dcecff, white);
+border-radius: 50%;
+box-shadow: 0 0 12px #dcecff;
+transform: rotate(-35deg);
+pointer-events: none;
+z-index: 2;
+animation: meteorMove 8s linear infinite;
+animation-delay: 3s;
+}
+
+@keyframes meteorMove {
+0% {
+left: -100px;
+top: 15%;
+opacity: 0;
+}
+10% { opacity: 1; }
+35% {
+left: 110%;
+top: 65%;
+opacity: 0;
+}
+100% {
+left: 110%;
+top: 65%;
+opacity: 0;
+}
+}
 </head>
 
 <body>
@@ -813,7 +861,9 @@ footer {
 <div class="decor one">✦</div>
 <div class="decor two">✧</div>
 <div class="decor three">✦</div>
-  <img src="file_0000000076bc9211bda560917c170bf7.png" class="space-background">
+  
+  <div class="meteor"></div>
+  
 
 <!-- PASSWORD SCREEN -->
 
