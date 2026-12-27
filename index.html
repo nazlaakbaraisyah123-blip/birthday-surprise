@@ -102,24 +102,35 @@ body::before {
   animation-delay: 2s;
 }
 
-@keyframes twinkle {
-  .stars {
-animation: starGlow 5s ease-in-out infinite alternate;
+.stars {
+  animation: starGlow 5s ease-in-out infinite alternate;
 }
 
 @keyframes starGlow {
-0% {
-opacity: .3;
-transform: scale(1);
-}
-100% {
-opacity: .75;
-transform: scale(1.03);
-}
+  0% {
+    opacity: .3;
+    transform: scale(1);
   }
-  from { opacity: .2; transform: scale(.9); }
-  to { opacity: .8; transform: scale(1.15); }
+  100% {
+    opacity: .75;
+    transform: scale(1.03);
+  }
 }
+
+.decor {
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: .2;
+    transform: scale(.9);
+  }
+  to {
+    opacity: .8;
+    transform: scale(1.15);
+  }
+  }
 
 /* GENERAL */
 
