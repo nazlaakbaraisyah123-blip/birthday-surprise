@@ -1058,6 +1058,17 @@ footer {
     opacity: 0;
   }
     }
+  .envelope-section {
+  position: relative;
+  text-align: center;
+  padding: 65px 20px 100px;
+  min-height: 60vh;
+}
+
+.envelope-section .envelope-wrap {
+  margin-top: 20px;
+  margin-bottom: 35px;
+}
   
 </style>
 </head>
@@ -1104,40 +1115,49 @@ footer {
 
   <!-- OPENING -->
 
-  <section class="hero">
-    <div class="tiny">A SPECIAL DAY FOR SOMEONE SPECIAL</div>
+  <!-- BIRTHDAY CAKE SECTION -->
 
-    <h1>Happy Birthday<br>Sayang!</h1>
+<section class="hero">
+  <div class="tiny">A SPECIAL DAY FOR SOMEONE SPECIAL</div>
 
-    <p>
-      A little something made with love,<br>
-      just for you. ♡
-    </p>
-    <div class="birthday-cake">
-  <div class="cake">
-    <div class="candle">
-      <div class="flame" id="candleFlame"
-     onclick="blowCandle()"></div>
+  <h1>Happy Birthday<br>Sayang!</h1>
+
+  <p>
+    A little something made with love,<br>
+    just for you. ♡
+  </p>
+
+  <div class="birthday-cake">
+    <div class="cake">
+      <div class="candle">
+        <div class="flame" id="candleFlame"
+             onclick="blowCandle()"></div>
+      </div>
+      <div class="cake-top"></div>
+      <div class="cake-middle"></div>
+      <div class="cake-bottom"></div>
+      <div class="cake-plate"></div>
     </div>
-    <div class="cake-top"></div>
-    <div class="cake-middle"></div>
-    <div class="cake-bottom"></div>
-    <div class="cake-plate"></div>
+
+    <p class="cake-note">Make a wish, my love ♡</p>
+  </div>
+</section>
+
+<!-- ENVELOPE SECTION -->
+
+<section class="envelope-section">
+
+  <div class="envelope-wrap">
+    <div class="envelope">
+      <span>A special letter for you ♡</span>
+    </div>
   </div>
 
-  <p class="cake-note">Make a wish, my love ♡</p>
-    </div>
+  <button class="btn" onclick="openSurprise()">
+    OPEN YOUR SURPRISE
+  </button>
 
-    <div class="envelope-wrap">
-      <div class="envelope">
-        <span>A special letter for you ♡</span>
-      </div>
-    </div>
-
-    <button class="btn" onclick="openSurprise()">
-  OPEN YOUR SURPRISE
-    </button>
-  </section>
+</section> 
 
   <!-- BIRTHDAY DATE -->
 
@@ -1398,6 +1418,7 @@ footer {
         if (code === "2026-06-01") {
           document.getElementById("lockScreen").style.display = "none";
           document.getElementById("website").style.display = "block";
+          document.body.style.overflowY = "auto";
           window.scrollTo(0, 0);
           observeSections();
         } else {
