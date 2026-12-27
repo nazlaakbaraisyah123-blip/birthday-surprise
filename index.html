@@ -313,6 +313,8 @@ section {
   background: linear-gradient(145deg, transparent 49%, #456b91 50%);
   clip-path: polygon(0 0, 100% 0, 50% 58%);
   z-index: 2;
+    transform-origin: top;
+  animation: flapMove 4s ease-in-out infinite;
 }
 
 .envelope::after {
@@ -839,6 +841,54 @@ footer {
   font-size: 12px;
   line-height: 1.9;
   }
+  /* DREAMY OPENING ANIMATION */
+
+.hero .tiny,
+.hero h1,
+.hero p,
+.hero .btn {
+  animation: fadeUp 1.2s ease both;
+}
+
+.hero h1 {
+  animation-delay: .3s;
+}
+
+.hero p {
+  animation-delay: .6s;
+}
+
+.envelope-wrap {
+  animation: envelopeFloat 3s ease-in-out infinite;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes envelopeFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+  }
+  @keyframes flapMove {
+  0%, 75%, 100% {
+    transform: rotateX(0deg);
+  }
+  85% {
+    transform: rotateX(20deg);
+  }
+  }
   
 </style>
 </head>
@@ -871,7 +921,9 @@ footer {
       autocomplete="off"
     >
 
-    <button class="btn" onclick="unlock()">UNLOCK MY SURPRISE ♡</button>
+    <button class="btn" onclick="openSurprise()">
+  OPEN YOUR SURPRISE
+    </button>
     <p id="errorText"></p>
   </div>
 </div>
