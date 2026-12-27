@@ -1454,6 +1454,12 @@ footer {
 
   const note = document.querySelector(".cake-note");
   note.textContent = "Your wish is on its way! ♡";
+
+  setTimeout(() => {
+    document.querySelector(".envelope-section").scrollIntoView({
+      behavior: "smooth"
+    });
+  }, 1500);
       }
     </script>
       <div class="shooting-star"></div>
