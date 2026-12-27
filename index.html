@@ -33,6 +33,7 @@ body {
   color: var(--cream);
   font-family: 'DM Sans', sans-serif;
   overflow-x: hidden;
+  overflow-y: hidden;
 }
 
 button {
@@ -817,6 +818,27 @@ footer {
 @keyframes heartBeat {
   50% { transform: scale(1.15); }
             }
+  .music-note {
+  margin-top: 22px;
+  padding: 18px 20px;
+  border: 1px solid rgba(201,216,232,.25);
+  border-radius: 14px;
+  background: rgba(245,237,223,.07);
+  text-align: center;
+}
+
+.note-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+  color: #e5d4b8;
+  margin-bottom: 9px;
+}
+
+.music-note p:last-child {
+  color: #c2d0df;
+  font-size: 12px;
+  line-height: 1.9;
+  }
   
 </style>
 </head>
@@ -845,7 +867,7 @@ footer {
     <input
       type="text"
       id="password"
-      placeholder="01/06/2026"
+      placeholder="Enter the secret date ♡"
       autocomplete="off"
     >
 
@@ -876,7 +898,7 @@ footer {
       </div>
     </div>
 
-    <button class="btn" onclick="document.getElementById('birthdayDate').scrollIntoView({behavior:'smooth'})">
+    <button class="btn" onclick="openSurprise()"
       OPEN YOUR SURPRISE
     </button>
   </section>
@@ -948,6 +970,15 @@ footer {
   allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
   loading="lazy">
         </iframe>
+        <div class="music-note">
+  <p class="note-title">A little note for you ♡</p>
+  <p>
+    If you want to listen to the whole song without interruption,
+    you can play it directly on Spotify.
+    This little player is just a small part of the surprise.
+    I hope you enjoy every second of it. 🤍
+  </p>
+        </div>
       </div>
     </div>
   </section>
@@ -1150,6 +1181,12 @@ footer {
         document.querySelectorAll(".reveal").forEach(el => {
           observer.observe(el);
         });
+      }
+      function openSurprise() {
+  document.body.style.overflowY = "auto";
+  document.getElementById("birthdayDate").scrollIntoView({
+    behavior: "smooth"
+  });
       }
     </script>
   </body>
