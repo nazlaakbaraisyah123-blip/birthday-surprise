@@ -315,6 +315,7 @@ section {
   justify-content: center;
   align-items: center;
   overflow: hidden;
+  margin: 0 auto;
 }
 
 .envelope::before {
@@ -1059,15 +1060,24 @@ footer {
   }
     }
   .envelope-section {
-  position: relative;
+  display: none;
+  min-height: 100vh;
+  padding: 20px;
   text-align: center;
-  padding: 65px 20px 100px;
-  min-height: 60vh;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+}
+
+.envelope-section.show {
+  display: flex;
+  animation: fadeUp 1.2s ease forwards;
 }
 
 .envelope-section .envelope-wrap {
-  margin-top: 20px;
-  margin-bottom: 35px;
+  width: 100%;
+  margin: 20px auto 35px;
 }
   
 </style>
@@ -1447,10 +1457,19 @@ footer {
       }
       function blowCandle() {
   const flame = document.getElementById("candleFlame");
+  const hero = document.querySelector(".hero");
+  const envelope = document.querySelector(".envelope-section");
 
-  if (flame) {
-    flame.style.display = "none";
-  }
+  flame.style.display = "none";
+
+  document.querySelector(".cake-note").textContent =
+    "Your wish is on its way! ♡";
+
+  setTimeout(() => {
+    hero.style.display = "none";
+    envelope.classList.add("show");
+  }, 800);
+      }
 
   const note = document.querySelector(".cake-note");
   note.textContent = "Your wish is on its way! ♡";
